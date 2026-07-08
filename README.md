@@ -46,3 +46,103 @@ Below are some of the key visualizations generated from the Python analysis, pro
 The interactive Power BI dashboard provides a high-level overview of the layoff data, allowing stakeholders to filter and drill down into specific trends:
 
 ![Power BI Dashboard](Power%20BI%20Dashboard/Images/Dashboard.png)
+
+---
+
+## 📊 Business Insights
+
+The following insights are derived strictly from the SQL aggregation queries and Python analysis performed on **2,937 layoff records** spanning **2,006 unique companies** across **30 industries** from March 2020 to June 2026.
+
+### 1. 📅 Year-Wise Layoff Trend
+The SQL year-wise aggregation reveals how layoffs evolved across years:
+
+| Year | Total Layoffs | Companies Affected |
+|------|--------------|-------------------|
+| 2020 | 80,998 | 450 |
+| 2021 | 15,823 | 30 |
+| 2022 | 165,269 | 718 |
+| 2023 | 265,660 | 750 |
+| 2024 | 152,922 | 346 |
+| 2025 | 124,636 | 190 |
+| 2026 | 122,268 | 141 |
+
+2021 saw the lowest layoffs at **15,823** across just **30 companies**, while 2023 was the worst year on record with **265,660 total layoffs** across **750 companies**. Notably, 2026 is still in progress, yet has already surpassed 2025's halfway mark.
+
+### 2. 🏭 Industry-Wise Layoff Ranking
+The top 10 industries by total layoffs, as aggregated via SQL:
+
+| Industry | Total Layoffs | Layoff Events |
+|----------|--------------|---------------|
+| Other | 119,830 | 191 |
+| Retail | 106,706 | 237 |
+| Hardware | 106,261 | 56 |
+| Consumer | 97,399 | 201 |
+| Finance | 69,912 | 356 |
+| Transportation | 67,602 | 185 |
+| Food | 52,101 | 162 |
+| Healthcare | 39,462 | 209 |
+| Infrastructure | 24,835 | 41 |
+| Travel | 24,140 | 76 |
+
+**Retail** and **Hardware** stand out — Retail had **237 events** but Hardware had only **56 events** yet nearly the same total layoffs, indicating fewer but much larger-scale cuts in the Hardware sector. **Finance** recorded the most layoff events (**356**) of any named industry.
+
+### 3. 🌍 Country-Wise Concentration
+The top 10 countries by total layoffs:
+
+| Country | Total Layoffs |
+|---------|--------------|
+| United States | 660,173 |
+| India | 66,789 |
+| Germany | 32,055 |
+| United Kingdom | 24,594 |
+| Netherlands | 21,975 |
+| Sweden | 20,379 |
+| Canada | 16,068 |
+| Israel | 14,819 |
+| Brazil | 11,939 |
+| China | 8,190 |
+
+The **United States dominates overwhelmingly** with **660,173 layoffs** — nearly **10x** India's total (**66,789**), the second highest. This confirms that the layoff crisis has been concentrated primarily in US-based tech companies.
+
+### 4. 💰 Well-Funded Companies Still Laid Off at Scale
+SQL Query 4 specifically isolated companies that raised **over $1 billion in funding** and still executed large-scale layoffs:
+
+| Company | Fund Raised (Millions) | Total Layoffs |
+|---------|----------------------|---------------|
+| Netflix | $121,900 | 505 |
+| Xerox | $27,200 | 3,000 |
+| Meta | $26,000 | 35,700 |
+| Uber | $25,200 | 7,785 |
+| xAI | $22,700 | 500 |
+| WeWork | $22,200 | 300 |
+| Tesla | $20,200 | 14,500 |
+| Grab | $16,500 | 1,360 |
+| Cruise | $15,000 | 2,050 |
+
+**Meta** laid off **35,700 employees** despite raising **$26 billion**, and **Tesla** cut **14,500** with **$20.2 billion** raised. This directly confirms the Python correlation finding below.
+
+### 5. 📈 Monthly Layoff Trend & Rolling Average
+The Python monthly trend analysis (2020–2026) shows high volatility throughout the period. Peak months include **April 2020 (26,710)** and **March 2026 (46,593)**. The **3-month rolling average** smooths out these spikes, revealing the underlying acceleration in layoff volumes — the smoothed trend was highest around early 2023 and again in early 2026.
+
+### 6. 🔗 Funds Raised vs. Layoffs — Weak Correlation
+The Python scatter plot analysis between `fund` and `total_laid_off` produced a **correlation of only 0.12** — statistically near zero. This validates the SQL finding in Query 4: large capital raises do not shield companies from workforce cuts. The max funding recorded is **$121,900 million** (Netflix) and min is **$0.7 million**.
+
+### 7. 🔮 Linear Regression Forecast
+A Linear Regression model trained on **25 quarters** of historical layoff data (Q1 2020 – Q2 2026) predicts approximately **~52,936 layoffs** in the next quarter. This is a directional estimate based on the overall trend learned by the model from the quarterly aggregated data.
+
+---
+
+## ✅ Conclusion
+
+The **Global Layoff Project** delivers a data-driven picture of the global tech workforce from 2020 to 2026, built entirely on an end-to-end analytics pipeline across Excel, SQL, Python, and Power BI.
+
+Key findings from the actual analysis:
+
+- **2023 was the peak layoff year** — 265,660 total layoffs across 750 companies, the highest in the dataset.
+- **The United States accounts for the vast majority** of global layoffs at 660,173 — nearly 10x the second-ranked country (India at 66,789).
+- **Retail and Hardware** are the hardest-hit named industries, with over 100,000 layoffs each.
+- **Massive funding does not prevent layoffs** — Meta ($26B raised, 35,700 laid off) and Tesla ($20.2B raised, 14,500 laid off) are the clearest examples from the data.
+- **The funds-vs-layoffs correlation of 0.12** mathematically confirms that capital raised has almost no predictive power over layoff size.
+- **The next quarter is forecast at ~52,936 layoffs**, suggesting the elevated layoff environment is likely to persist.
+
+This project transforms raw workforce disruption data into clear, structured intelligence suitable for executive reporting and strategic decision-making.
